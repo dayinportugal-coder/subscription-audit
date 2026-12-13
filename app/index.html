@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Subscription Audit · private offline tracker</title>
+<meta name="description" content="Audit your subscriptions and AI tools: monthly and yearly cost, usage, keep/downgrade/cancel decisions, overlaps and renewal reminders. Works offline; your data stays in your browser.">
+<meta name="theme-color" content="#14213D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon.svg" alt="" width="36" height="36"><div><strong>Subscription Audit</strong><span>Private · works offline · data stays in this browser</span></div></div>
+  <label class="cur">Currency
+    <select id="currency" aria-label="Currency symbol"><option value="€">€</option><option value="$">$</option><option value="£">£</option></select>
+  </label>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="subs" aria-selected="true">Subscriptions</button>
+  <button role="tab" data-tab="dash" aria-selected="false">Dashboard</button>
+  <button role="tab" data-tab="cal" aria-selected="false">Renewals</button>
+  <button role="tab" data-tab="data" aria-selected="false">Export &amp; data</button>
+</nav>
+
+<main>
+  <section id="tab-subs" class="panel">
+    <div class="toolbar">
+      <button id="addBtn" class="primary">+ Add subscription</button>
+      <button id="exampleBtn">Load example data</button>
+    </div>
+    <form id="form" class="card form" hidden>
+      <h2 id="formTitle">Add subscription</h2>
+      <input type="hidden" id="f-id">
+      <div class="grid">
+        <label>Name<input id="f-name" required maxlength="60" placeholder="e.g. AI chat assistant"></label>
+        <label>Category<select id="f-cat"></select></label>
+        <label>Cost per billing cycle<input id="f-cost" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+        <label>Billing cycle<select id="f-cycle"></select></label>
+        <label>Next renewal date<input id="f-date" type="date"></label>
+        <label>Usage score<select id="f-usage"><option value="">–</option><option value="1">1 · never / almost never</option><option value="2">2 · rarely</option><option value="3">3 · sometimes</option><option value="4">4 · often</option><option value="5">5 · essential</option></select></label>
+        <label>Decision<select id="f-decision"></select></label>
+        <label>Monthly cost after downgrade<input id="f-down" type="number" min="0" step="0.01" inputmode="decimal" placeholder="only for Downgrade"></label>
+        <label class="wide">Notes<input id="f-notes" maxlength="120" placeholder="optional"></label>
+      </div>
+      <div class="toolbar"><button type="submit" class="primary">Save</button><button type="button" id="cancelBtn">Cancel</button></div>
+    </form>
+    <p id="empty" class="empty">No subscriptions yet. Tap <strong>+ Add subscription</strong> or load the example data to see how it works.</p>
+    <div id="list" class="list"></div>
+  </section>
+
+  <section id="tab-dash" class="panel" hidden>
+    <div id="kpis" class="kpis"></div>
+    <h2>By decision</h2>
+    <div class="tablewrap"><table id="decTable"></table></div>
+    <h2>By category <small>(overlap = 2 or more in the same category)</small></h2>
+    <div class="tablewrap"><table id="catTable"></table></div>
+    <p class="note">Overlap is a prompt to compare tools, not a verdict: you may need both. Savings are estimates based on your decisions and the downgrade prices you entered. Check current prices and terms with each provider before you cancel or change a plan. This app is an organising tool, not financial advice.</p>
+  </section>
+
+  <section id="tab-cal" class="panel" hidden>
+    <h2>Renewals in the next 12 months</h2>
+    <p class="note">Projected charges from each next renewal date and billing cycle. Weekly plans are counted per charge. Dates in the past are rolled forward.</p>
+    <div id="calendar"></div>
+    <h2>Upcoming renewals (next 60 days)</h2>
+    <div class="tablewrap"><table id="upcoming"></table></div>
+  </section>
+
+  <section id="tab-data" class="panel" hidden>
+    <div class="card">
+      <h2>Export</h2>
+      <div class="toolbar">
+        <button id="csvBtn" class="primary">Export CSV</button>
+        <button id="icsBtn" class="primary">Export renewal reminders (.ics)</button>
+        <button id="jsonBtn">Backup (JSON)</button>
+      </div>
+      <p class="note">The .ics file adds one repeating all-day event per subscription on its renewal date, with a reminder 3 days before. Import it into your calendar app.</p>
+      <label class="check"><input type="checkbox" id="skipCancel"> Leave out subscriptions marked Cancel from the .ics file</label>
+    </div>
+    <div class="card">
+      <h2>Import a backup</h2>
+      <input type="file" id="importFile" accept="application/json,.json">
+    </div>
+    <div class="card">
+      <h2>Delete all data</h2>
+      <button id="clearBtn" class="danger">Delete everything from this browser</button>
+    </div>
+    <div class="card">
+      <h2>Privacy</h2>
+      <p>Everything you enter is saved only in this browser's local storage on this device. The app makes no network requests with your data, has no account, no analytics and no cookies. Clearing browser data, or using another device or browser, means the data is not there: export a backup if you want to keep it.</p>
+      <p class="note">Subscription Audit app · part of the Subscription &amp; AI-Tool Audit Kit · Pedro Carvalho</p>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

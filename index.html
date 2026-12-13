@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Free Subscription Audit – lite spreadsheet and offline app</title>
+<meta name="description" content="Free subscription audit: a lite spreadsheet for up to 10 subscriptions and a private offline app that keeps your data in your browser.">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#14213D;--teal:#0B6E4F;--mint:#7FD1AE;--muted:#5B6475;--line:#E1E5EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#F6F7FA;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:48px 20px 56px}
+.wrap{max-width:960px;margin:0 auto}
+.brand{color:var(--mint);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+h1{font-size:40px;line-height:1.1;margin:12px 0}
+header p{font-size:19px;color:#D5DCEA;max-width:640px}
+main{padding:28px 20px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:-48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{margin:0 0 8px;font-size:21px}
+.btn{display:inline-block;margin-top:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:9px}
+.btn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+ul{padding-left:20px}
+section{margin-top:34px}
+h2.s{font-size:24px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-block;background:#E8F3EE;color:var(--teal);font-weight:700;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-bottom:6px}
+.note{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{background:var(--navy);color:#fff}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Free · Subscription Audit</div>
+  <h1>Which subscriptions are you paying for and not using?</h1>
+  <p>List your subscriptions and AI tools, see what they really cost per month and per year, and decide what to keep, downgrade or cancel. Free, private, no sign-up.</p>
+</div></header>
+<main class="wrap">
+  <div class="cards">
+    <div class="card">
+      <h2>Lite spreadsheet</h2>
+      <p>Up to 10 subscriptions. Enter cost, billing cycle, renewal date, usage score and your decision. Monthly cost, yearly cost, savings and totals are calculated for you.</p>
+      <ul><li>Works in Excel, LibreOffice and Google Sheets</li><li>Drop-down lists for category, cycle and decision</li></ul>
+      <a class="btn" href="downloads/Subscription-Audit-Lite.xlsx" download>Download the free spreadsheet (.xlsx)</a>
+    </div>
+    <div class="card">
+      <h2>Offline app</h2>
+      <p>The same audit in your browser, on phone or computer: list, dashboard, overlapping tools by category, 12-month renewal view, CSV export and calendar reminders (.ics).</p>
+      <ul><li>Works offline after the first visit</li><li>Your data stays in your browser</li></ul>
+      <a class="btn alt" href="app/">Open the free app</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="s">A 30-minute audit</h2>
+    <div class="steps">
+      <div><b>Find them.</b> Check bank and card statements, your phone's app store subscriptions and email receipts.</div>
+      <div><b>List them.</b> Name, cost, billing cycle and next renewal date.</div>
+      <div><b>Score usage.</b> From 1 (never) to 5 (essential).</div>
+      <div><b>Decide.</b> Keep, downgrade, cancel or undecided, starting with renewals coming soon.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="s">Lite vs full kit</h2>
+    <table>
+      <tr><th>Feature</th><th>Free lite</th><th>Full kit</th></tr>
+      <tr><td>Subscriptions</td><td>Up to 10</td><td>Up to 100</td></tr>
+      <tr><td>Monthly / yearly cost and savings</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Dashboard of totals and savings</td><td>Totals row only</td><td>Yes</td></tr>
+      <tr><td>Overlap flags by category</td><td>–</td><td>Yes</td></tr>
+      <tr><td>12-month renewal calendar</td><td>–</td><td>Yes</td></tr>
+      <tr><td>Offline app with CSV and .ics export</td><td>Yes (free)</td><td>Yes</td></tr>
+      <tr><td>PDF guide: 30-minute audit, cancellation and downgrade tips</td><td>–</td><td>Yes</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="note">The free spreadsheet and app are organising tools, not financial advice. Prices, renewal terms and cancellation rules are set by each provider and can change; check them before you cancel or change a plan. The app stores what you enter only in your browser's local storage on your device; this site uses no cookies and no analytics.</p>
+  </section>
+</main>
+<footer>Subscription Audit · Pedro Carvalho</footer>
+</body>
+</html>
