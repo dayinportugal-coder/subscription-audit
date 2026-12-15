@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dayinportugal-coder.github.io/subscription-audit/sitemap.xml
